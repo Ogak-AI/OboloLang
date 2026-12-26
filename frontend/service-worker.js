@@ -1,4 +1,4 @@
-const CACHE = "obolo-memory-v1";
+const CACHE = "obolo-memory-v2-red-white";
 const CORE = ["/", "/index.html", "/styles.css", "/app.js", "/manifest.json"];
 
 self.addEventListener("install", (event) => {

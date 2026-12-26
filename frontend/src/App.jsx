@@ -10,7 +10,7 @@ const VIEWS = [
   ["home", "Home"],
   ["record", "Record"],
   ["archive", "Archive"],
-  ["ask", "Ask"],
+  ["ask", "Community AI"],
   ["about", "About"],
 ];
 

@@ -269,6 +269,12 @@ class Recording:
     searchable: bool
     exclude_reason: str | None
     consent: Consent
+    dialect: str = "ngo"
+    village: str = ""
+    topic: str = "stories"
+    community_consent_id: str = ""
+    payment_receipt_id: str = ""
+    community_only: bool = False
 
 
 @dataclass
@@ -287,6 +293,12 @@ class NewRecording:
     tk_labels: list[str] = field(default_factory=list)
     notes: str = ""
     initial_transcript: str = ""
+    dialect: str = "ngo"
+    village: str = ""
+    topic: str = "stories"
+    community_consent_id: str = ""
+    payment_receipt_id: str = ""
+    community_only: bool = False
 
 
 def _text(data: dict, key: str, limit: int, *, required: bool) -> str:
@@ -334,6 +346,16 @@ def parse_submission(data: dict) -> NewRecording:
             labels.append(item)
     if len(labels) > 12:
         raise HTTPException(status_code=400, detail="Too many Traditional Knowledge labels")
+    from .core.languages import DIALECTS, TOPICS
+    dialect = _text(data, "dialect", 40, required=False) or "ngo"
+    if dialect not in {item["code"] for item in DIALECTS}:
+        raise HTTPException(status_code=400, detail="Unknown Obolo dialect")
+    topic = _text(data, "topic", 40, required=False) or "stories"
+    if topic not in TOPICS:
+        raise HTTPException(status_code=400, detail="Unknown recording topic")
+    community_only = data.get("community_only", False)
+    if not isinstance(community_only, bool):
+        raise HTTPException(status_code=400, detail="community_only must be true or false")
     return NewRecording(
         title=_text(data, "title", 200, required=True),
         description=_text(data, "description", 4000, required=False),
@@ -349,6 +371,12 @@ def parse_submission(data: dict) -> NewRecording:
         tk_labels=labels,
         notes=_text(data, "notes", 2000, required=False),
         initial_transcript=_text(data, "initial_transcript", 200_000, required=False),
+        dialect=dialect,
+        village=_text(data, "village", 200, required=False),
+        topic=topic,
+        community_consent_id=_text(data, "community_consent_id", 200, required=False),
+        payment_receipt_id=_text(data, "payment_receipt_id", 200, required=False),
+        community_only=community_only,
     )
 
 
@@ -472,6 +500,12 @@ def recording_public(recording: Recording, *, detail: bool) -> dict:
         "searchable": recording.searchable,
         "exclude_reason": recording.exclude_reason,
         "tk_labels": list(recording.consent.tk_labels),
+        "dialect": recording.dialect,
+        "village": recording.village,
+        "topic": recording.topic,
+        "community_consent_id": recording.community_consent_id,
+        "payment_receipt_id": recording.payment_receipt_id,
+        "community_only": recording.community_only,
     }
     if detail:
         payload["transcript_text"] = recording.transcript_text
@@ -513,6 +547,14 @@ def metadata_document(recording: Recording) -> dict:
             "detected_language": recording.transcript_detected_language,
         },
         "consent": consent_public(recording.consent),
+        "community": {
+            "dialect": recording.dialect,
+            "village": recording.village,
+            "topic": recording.topic,
+            "community_consent_id": recording.community_consent_id,
+            "payment_receipt_id": recording.payment_receipt_id,
+            "community_only": recording.community_only,
+        },
         "searchable": recording.searchable,
         "exclude_reason": recording.exclude_reason,
         "data_authority": (

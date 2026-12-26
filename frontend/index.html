@@ -1,21 +1,115 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta
-      name="description"
-      content="OboloLang is a local archive for the Obolo language. Recordings stay on this machine."
-    />
-    <title>OboloLang</title>
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5e56'/%3E%3Cpath d='M8 18c2.2-4 4-4 6.2 0s4 4 6.2 0 4-4 6.2 0' fill='none' stroke='%23f4efe6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b5c55">
+  <meta name="description" content="A community-owned Obolo language memory and learning app">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/styles.css">
+  <title>The Memory of a Language - Obolo</title>
+</head>
+<body>
+  <div id="offline-banner" class="offline-banner" hidden>You are offline. Learning and recording remain available.</div>
+  <div id="app" class="app-shell">
+    <header class="brand-bar">
+      <div class="brand-mark" aria-hidden="true">O</div>
+      <div>
+        <h1>The Memory of a Language</h1>
+        <p>Obolo · Community-owned AI</p>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="learn-view" class="view">
+        <div class="hero">
+          <span class="eyebrow">Living tutor</span>
+          <h2>Learn Obolo in your own pace.</h2>
+          <p>Begin with Ngo words and stories. Community reviewers approve every change.</p>
+        </div>
+        <div id="lesson-card" class="panel lesson-card"></div>
+      </section>
+
+      <section id="chat-view" class="view" hidden>
+        <h2>Obolo tutor</h2>
+        <div class="controls">
+          <label>Dialect
+            <select id="dialect-select"></select>
+          </label>
+          <label>Topic
+            <select id="topic-select"></select>
+          </label>
+        </div>
+        <div id="chat-messages" class="chat" aria-live="polite"></div>
+        <form id="chat-form" class="composer">
+          <textarea id="chat-input" maxlength="2000" placeholder="Ask or speak in Obolo, English, or Pidgin"></textarea>
+          <button class="primary" type="submit">Send</button>
+        </form>
+      </section>
+
+      <section id="record-view" class="view" hidden>
+        <h2>Elder recording studio</h2>
+        <p class="lede">Large controls for guided community recordings. Audio stays on this device until consent is confirmed.</p>
+        <form id="record-form" class="panel">
+          <div class="prompt-box">
+            <span id="prompt-language">English prompt</span>
+            <strong id="elder-prompt">Tell me a story about when you were a child.</strong>
+          </div>
+          <div class="controls">
+            <label>Dialect<select id="record-dialect"></select></label>
+            <label>Topic<select id="record-topic"></select></label>
+            <label>Village / community<input id="record-village" maxlength="200"></label>
+          </div>
+          <label>Contributor pseudonym<input id="record-speaker" required maxlength="200"></label>
+          <label>Consent ID<input id="record-consent" required maxlength="200" placeholder="Individual consent ID"></label>
+          <label>Payment receipt ID (if paid)<input id="record-payment" maxlength="200"></label>
+          <label class="check"><input id="community-only" type="checkbox"> COMMUNITY-ONLY story</label>
+          <label class="check"><input id="record-store" type="checkbox" required> I confirm storage consent</label>
+          <div class="record-controls">
+            <button id="record-button" class="record-button" type="button" aria-pressed="false">Record</button>
+            <span id="record-status">Ready</span>
+          </div>
+          <button id="save-recording" class="primary" type="submit" disabled>Save recording</button>
+        </form>
+      </section>
+
+      <section id="voice-view" class="view" hidden>
+        <h2>My own voice</h2>
+        <div class="panel">
+          <p>Enroll only a learner's own voice. Elder voices require separate community governance approval.</p>
+          <label>Learner ID (no email or phone)<input id="voice-learner" maxlength="100"></label>
+          <label>Signed consent ID<input id="voice-consent" maxlength="200"></label>
+          <label class="check"><input id="voice-confirm" type="checkbox"> I confirm this voice belongs to me</label>
+          <button id="voice-enroll" class="primary" type="button">Enroll own voice</button>
+          <button id="voice-delete" class="danger" type="button" hidden>Delete my voice profile</button>
+          <p id="voice-status" class="status"></p>
+        </div>
+      </section>
+
+      <section id="dashboard-view" class="view" hidden>
+        <h2>Community dashboard</h2>
+        <div id="community-stats" class="stats"></div>
+        <div class="panel">
+          <h3>Governance and data protection</h3>
+          <ul>
+            <li>2–3 paid Obolo reviewers approve chat learning weekly.</li>
+            <li>One chat never changes the model.</li>
+            <li>Community-only stories stay outside public data.</li>
+            <li>Any community may fork and govern a local copy.</li>
+          </ul>
+          <button id="download-consents" class="secondary" type="button">View consent templates</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tab-bar" aria-label="Primary">
+      <button type="button" data-view="learn" class="active">Learn</button>
+      <button type="button" data-view="chat">Chat</button>
+      <button type="button" data-view="record">Record</button>
+      <button type="button" data-view="voice">My Voice</button>
+      <button type="button" data-view="dashboard">Community</button>
+    </nav>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
 </html>

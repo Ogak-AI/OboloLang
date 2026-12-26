@@ -2,14 +2,6 @@
 # CPU-only image: API, local transcription, and the built web interface.
 # SPDX-License-Identifier: Apache-2.0
 
-FROM node:22-bookworm-slim AS web
-
-WORKDIR /web
-COPY frontend/package.json frontend/package-lock.json ./
-RUN npm ci
-COPY frontend/ ./
-RUN npm run build
-
 FROM python:3.11-slim-bookworm
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -39,7 +31,7 @@ COPY backend/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY backend/app ./app
-COPY --from=web /web/dist /srv/obololang
+COPY frontend/index.html frontend/styles.css frontend/app.js frontend/manifest.json frontend/service-worker.js /srv/obololang/
 
 RUN chown -R obololang:obololang /opt/obololang /srv/obololang
 

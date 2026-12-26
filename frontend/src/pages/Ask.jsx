@@ -12,6 +12,11 @@ export default function Ask({ onOpen }) {
   const [messages, setMessages] = useState([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const suggestions = [
+    "What places or names appear in the recordings?",
+    "What stories have been shared about Obolo life?",
+    "Which words or phrases should I check with a speaker?",
+  ];
 
   async function send(event) {
     event.preventDefault();
@@ -36,15 +41,32 @@ export default function Ask({ onOpen }) {
 
   return (
     <section>
-      <h1 className="page-title">Ask the archive</h1>
+      <p className="meta">Obolo community assistant</p>
+      <h1 className="page-title">Obolo Community AI</h1>
       <p className="lede">
-        Questions are matched against transcripts the speaker agreed to share in local search.
-        Citations stay attached to the answer. Check the recording before repeating a wording or a story.
+        Ask questions in plain language. Answers are grounded only in transcripts that speakers agreed to share,
+        and every answer shows the community recordings used as evidence.
       </p>
       <div className="panel" style={{ marginTop: 16 }}>
+        <div className="assistant-status">
+          <span aria-hidden="true" className="assistant-dot" />
+          Local assistant · no cloud upload
+        </div>
         <div className="chat" aria-live="polite">
           {messages.length === 0 && (
-            <p className="note">Try a name, a place, or a phrase you remember from a recording.</p>
+            <div className="suggestions">
+              <p className="note">Start with an area you want to explore:</p>
+              {suggestions.map((suggestion) => (
+                <button
+                  key={suggestion}
+                  className="suggestion"
+                  type="button"
+                  onClick={() => setDraft(suggestion)}
+                >
+                  {suggestion}
+                </button>
+              ))}
+            </div>
           )}
           {messages.map((message, index) => (
             <div key={index}>

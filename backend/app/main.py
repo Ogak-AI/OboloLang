@@ -20,7 +20,7 @@ from . import __version__
 from .config import Settings, load_settings
 from .db import Database
 from .embeddings import Embedder
-from .routers import chat, meta, recordings
+from .routers import chat, community, meta, recordings
 from .store import Store
 from .transcribe import build_transcriber
 from .vectors import VectorIndex
@@ -79,6 +79,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(meta.router, prefix="/api")
     app.include_router(recordings.router, prefix="/api")
     app.include_router(chat.router, prefix="/api")
+    app.include_router(community.router, prefix="/api")
     _mount_frontend(app, settings.static_dir)
 
     log.info(

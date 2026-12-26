@@ -218,6 +218,78 @@ def test_failed_local_model_falls_back_to_quoted_passages(tmp_path):
     application.state.db.close()
 
 
+def test_community_seed_and_adaptive_tutor(archive):
+    client, _settings = archive
+
+    curriculum = client.get("/api/curriculum")
+    assert curriculum.status_code == 200
+    assert len(curriculum.json()["words"]) == 50
+    assert len(curriculum.json()["stories"]) == 3
+    assert curriculum.json()["glottocode"] == "obol1243"
+
+    dialects = client.get("/api/dialects")
+    assert dialects.status_code == 200
+    assert {item["code"] for item in dialects.json()["dialects"]} == {
+        "ngo", "ataba", "unyeada", "okoroete", "iko", "ibot-obolo",
+    }
+
+    chat = client.post(
+        "/api/tutor/chat",
+        json={
+            "message": "Hello",
+            "dialect": "ngo",
+            "topic": "greetings",
+            "save_for_review": True,
+        },
+    )
+    assert chat.status_code == 200
+    body = chat.json()
+    assert body["dialect"] == "ngo"
+    assert body["saved_for_review"] is True
+
+
+def test_recording_tags_dialect_topic_and_consent_references(archive):
+    client, _settings = archive
+    created = post_recording(
+        client,
+        submission(
+            dialect="ikO".replace("ikO", "iko"),
+            village="Iko",
+            topic="history",
+            community_consent_id="COUNCIL-2026-01",
+            payment_receipt_id="PAY-001",
+            community_only=True,
+            tk_labels=["TK_SS"],
+        ),
+    )
+    assert created.status_code == 201
+    body = created.json()
+    assert body["dialect"] == "iko"
+    assert body["topic"] == "history"
+    assert body["community_only"] is True
+    assert body["community_consent_id"] == "COUNCIL-2026-01"
+    assert body["payment_receipt_id"] == "PAY-001"
+
+
+def test_own_voice_requires_consent_and_can_be_deleted(archive):
+    client, _settings = archive
+    refused = client.post(
+        "/api/voice/enroll",
+        json={"learner_id": "learner-1", "consent_id": "voice-1", "consent_confirmed": False},
+    )
+    assert refused.status_code == 400
+
+    enrolled = client.post(
+        "/api/voice/enroll",
+        json={"learner_id": "learner-1", "consent_id": "voice-1", "consent_confirmed": True},
+    )
+    assert enrolled.status_code == 200
+    profile_id = enrolled.json()["id"]
+    deleted = client.delete(f"/api/voice/{profile_id}")
+    assert deleted.status_code == 200
+    assert deleted.json()["status"] == "deleted"
+
+
 def test_rebuild_index(archive):
     client, _settings = archive
     post_recording(client, submission())

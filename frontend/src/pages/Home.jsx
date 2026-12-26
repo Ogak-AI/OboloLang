@@ -12,11 +12,11 @@ export default function Home({ onNavigate }) {
 
   return (
     <section className="hero">
-      <p className="meta">Community archive for a living language</p>
-      <h1>Recordings, transcripts, and questions for Obolo.</h1>
+      <p className="meta">A community-controlled AI for a living language</p>
+      <h1>Obolo knowledge, recorded and answered locally.</h1>
       <p className="lede">
-        OboloLang keeps speech and stories with the people who speak the language.
-        Transcription and search run on this computer. Nothing in the archive is sent to a cloud service by this software.
+        OboloLang is an AI assistant grounded in Obolo recordings and transcripts.
+        It helps families, speakers, teachers, and keepers preserve language and ask questions on a computer they control.
       </p>
       <div className="mission">
         <strong>This project exists to serve the Obolo people. It must never be controlled by a commercial entity.</strong>

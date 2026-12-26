@@ -1,5 +1,19 @@
 # OboloLang
 
+## The Memory of a Language - Obolo
+
+OboloLang is a community-owned, offline-first PWA and Python/FastAPI archive for the Obolo / Andoni language (ISO 639-3 `ann`, Glottocode `obol1243`) in Rivers and Akwa Ibom States. The MVP combines a seed curriculum, elder recording studio, adaptive tutor, community consent controls, and local transcription/search.
+
+The six supported dialect tags are: Ngo (prestige/literary standard), Ataba, Unyeada, Okoroete, Iko, and Ibot Obolo. Seed language text must be community reviewed before it is presented as canonical; the software intentionally refuses to invent verified wording.
+
+### Community learning model
+
+1. **Seed**: A 50-entry teaching structure and 3 story placeholders await Obolo-community review.
+2. **Elder stories**: Guided prompts record, tag, and link community consent and payment receipt IDs.
+3. **Reviewed chat learning**: Chats may be saved only with permission, corrected by paid Obolo reviewers, and released only as reviewed model versions. One chat never changes the model.
+
+Community-only recordings stay outside general search and public datasets. Own-voice enrollment requires explicit learner consent and stores no fingerprint until consent is verified. Elder voices require separate council governance approval.
+
 This project exists to serve the Obolo people and must never be controlled by a commercial entity.
 
 OboloLang is a local archive for the Obolo language (ISO 639-3: `ann`). A family, a school, a language committee, or a community archive can run it on a computer they control. Speakers record stories and speech with explicit consent. The same machine transcribes the audio, stores the recording, and answers questions from the transcripts.

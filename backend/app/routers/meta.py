@@ -7,6 +7,7 @@ from fastapi import APIRouter, Request
 
 from .. import __version__
 from ..domain import CONSENT_STATEMENT, TK_LABELS
+from ..core.languages import DIALECTS, TOPICS
 
 router = APIRouter()
 
@@ -23,6 +24,12 @@ def health(request: Request) -> dict:
         "embeddings_enabled": settings.embeddings_enabled,
         "llm": settings.llm_mode,
         "language": {"code": "ann", "name": "Obolo"},
+        "glottocode": "obol1243",
+        "dialects": DIALECTS,
+        "topics": TOPICS,
+        "glottocode": "obol1243",
+        "dialects": DIALECTS,
+        "topics": TOPICS,
     }
 
 

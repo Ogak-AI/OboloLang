@@ -64,6 +64,12 @@ def recording_from_row(row) -> Recording:
         searchable=bool(row["searchable"]),
         exclude_reason=row["exclude_reason"],
         consent=_consent_from_row(row),
+        dialect=row["dialect"],
+        village=row["village"],
+        topic=row["topic"],
+        community_consent_id=row["community_consent_id"],
+        payment_receipt_id=row["payment_receipt_id"],
+        community_only=bool(row["community_only"]),
     )
 
 
@@ -82,8 +88,10 @@ class Store:
                     language_code, language_name, audio_filename, audio_mime,
                     audio_bytes, transcript_text, transcript_status,
                     transcript_engine, transcript_detected_language,
-                    transcript_error, searchable, exclude_reason
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    transcript_error, searchable, exclude_reason,
+                    dialect, village, topic, community_consent_id,
+                    payment_receipt_id, community_only
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     recording.id,
@@ -106,6 +114,12 @@ class Store:
                     recording.transcript_error,
                     int(recording.searchable),
                     recording.exclude_reason,
+                    recording.dialect,
+                    recording.village,
+                    recording.topic,
+                    recording.community_consent_id,
+                    recording.payment_receipt_id,
+                    int(recording.community_only),
                 ),
             )
             conn.execute(

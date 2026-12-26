@@ -1,0 +1,11 @@
+{
+  "name": "The Memory of a Language - Obolo",
+  "short_name": "Obolo Memory",
+  "description": "Community-owned Obolo language tutor and archive",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4efe3",
+  "theme_color": "#0b5c55",
+  "lang": "en-NG",
+  "icons": []
+}

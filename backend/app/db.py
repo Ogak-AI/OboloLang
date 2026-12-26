@@ -80,6 +80,8 @@ RECORDING_COLUMNS = """
     r.transcript_text, r.transcript_status, r.transcript_engine,
     r.transcript_detected_language, r.transcript_error,
     r.searchable, r.exclude_reason,
+    r.dialect, r.village, r.topic, r.community_consent_id,
+    r.payment_receipt_id, r.community_only,
     c.id AS consent_id, c.consented_at, c.consenter_name, c.consent_statement,
     c.store_recording, c.transcribe, c.include_in_search,
     c.allow_future_training, c.allow_external_sharing,
@@ -100,6 +102,58 @@ class Database:
     def migrate(self) -> None:
         with self._lock:
             self._conn.executescript(SCHEMA)
+            existing = {
+                row["name"] for row in self._conn.execute("PRAGMA table_info(recordings)").fetchall()
+            }
+            additions = {
+                "dialect": "TEXT NOT NULL DEFAULT 'ngo'",
+                "village": "TEXT NOT NULL DEFAULT ''",
+                "topic": "TEXT NOT NULL DEFAULT 'stories'",
+                "community_consent_id": "TEXT NOT NULL DEFAULT ''",
+                "payment_receipt_id": "TEXT NOT NULL DEFAULT ''",
+                "community_only": "INTEGER NOT NULL DEFAULT 0",
+            }
+            for column, definition in additions.items():
+                if column not in existing:
+                    self._conn.execute(
+                        f"ALTER TABLE recordings ADD COLUMN {column} {definition}"
+                    )
+            self._conn.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS tutor_events (
+                    id TEXT PRIMARY KEY,
+                    created_at TEXT NOT NULL,
+                    learner_id TEXT NOT NULL,
+                    dialect TEXT NOT NULL,
+                    topic TEXT NOT NULL,
+                    user_input TEXT NOT NULL,
+                    ai_reply TEXT NOT NULL,
+                    correction TEXT NOT NULL DEFAULT '',
+                    feedback TEXT NOT NULL DEFAULT '',
+                    reviewed INTEGER NOT NULL DEFAULT 0,
+                    approved INTEGER NOT NULL DEFAULT 0
+                );
+                CREATE TABLE IF NOT EXISTS learner_progress (
+                    learner_id TEXT PRIMARY KEY,
+                    dialect TEXT NOT NULL DEFAULT 'ngo',
+                    difficulty INTEGER NOT NULL DEFAULT 1,
+                    consecutive_correct INTEGER NOT NULL DEFAULT 0,
+                    consecutive_wrong INTEGER NOT NULL DEFAULT 0,
+                    total_correct INTEGER NOT NULL DEFAULT 0,
+                    total_wrong INTEGER NOT NULL DEFAULT 0,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS voice_profiles (
+                    id TEXT PRIMARY KEY,
+                    learner_id TEXT NOT NULL,
+                    consent_id TEXT NOT NULL,
+                    status TEXT NOT NULL,
+                    embedding_path TEXT,
+                    created_at TEXT NOT NULL,
+                    deleted_at TEXT
+                );
+                """
+            )
             self._conn.commit()
 
     def close(self) -> None:

@@ -60,7 +60,7 @@ def answer_question(settings: Settings, hits: list[SearchHit], question: str) ->
 
 def retrieval_answer(hits: list[SearchHit]) -> str:
     lines = [
-        "These passages from the local archive are the closest matches. "
+        "These community recordings in the local archive are the closest matches. "
         "No language model rewrote them.",
         "",
     ]

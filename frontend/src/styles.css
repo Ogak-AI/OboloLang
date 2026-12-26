@@ -248,6 +248,11 @@ textarea { min-height: 110px; resize: vertical; }
 .note { color: var(--ink-soft); }
 
 .chat { display: flex; flex-direction: column; gap: 14px; min-height: 420px; }
+.assistant-status { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: 14px; margin-bottom: 10px; }
+.assistant-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(29, 107, 69, 0.10); }
+.suggestions { display: grid; gap: 8px; max-width: 620px; }
+.suggestion { text-align: left; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); padding: 11px 12px; }
+.suggestion:hover { border-color: var(--river); background: #edf5f2; }
 .bubble { max-width: 78ch; padding: 12px 14px; border-radius: 16px; white-space: pre-wrap; }
 .bubble.user { margin-left: auto; background: var(--river-deep); color: #f6f3ea; }
 .bubble.assistant { background: var(--paper-2); border: 1px solid var(--line); }

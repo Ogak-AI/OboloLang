@@ -51,7 +51,7 @@ Saving a transcript also updates the text file stored next to the audio.
 
 ## Ask a question
 
-Open **Ask**. Type a name, a place, or a phrase you remember, then press **Ask**.
+Open **Community AI**. Type a name, a place, or a phrase you remember, then press **Ask**.
 
 The answer uses only recordings whose speakers allowed local search, and only those without a restricted label. The recording titles under the answer are the sources. Open the recording and listen before you repeat a wording or a story to someone else.
 

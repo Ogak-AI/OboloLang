@@ -212,4 +212,10 @@ def _build_recording(submission, mime: str, extension: str, size: int) -> Record
         searchable=False,
         exclude_reason=None,
         consent=consent,
+        dialect=submission.dialect,
+        village=submission.village,
+        topic=submission.topic,
+        community_consent_id=submission.community_consent_id,
+        payment_receipt_id=submission.payment_receipt_id,
+        community_only=submission.community_only,
     )

@@ -1,0 +1,5 @@
+# Optional. The default install answers by quoting retrieved passages.
+# Install this only when you want llama-cpp-python in the same environment.
+# A prebuilt wheel is not available for every platform. Ollama is the easier
+# local model option and does not need this file.
+llama-cpp-python>=0.3.2

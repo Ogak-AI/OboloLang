@@ -1,0 +1,56 @@
+# CPU-only local deployment. `docker compose up --build` starts the archive.
+# Recordings stay in the named volume. Nothing here enables telemetry.
+
+name: obololang
+
+services:
+  obololang:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: obololang:local
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_DIR: /data
+      STATIC_DIR: /srv/obololang
+      WHISPER_BACKEND: faster-whisper
+      WHISPER_MODEL: ${WHISPER_MODEL:-base}
+      WHISPER_DEVICE: cpu
+      WHISPER_COMPUTE_TYPE: int8
+      WHISPER_LANGUAGE: ${WHISPER_LANGUAGE:-}
+      EMBEDDINGS_ENABLED: ${EMBEDDINGS_ENABLED:-true}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-100}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      LLM_GGUF_PATH: ${LLM_GGUF_PATH:-}
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      ANONYMIZED_TELEMETRY: "False"
+      DO_NOT_TRACK: "1"
+    volumes:
+      - archive:/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/api/health")
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # Optional. Start with: docker compose --profile llm up --build
+  # Then set OLLAMA_BASE_URL=http://ollama:11434 and OLLAMA_MODEL in .env,
+  # and pull the model once: docker compose exec ollama ollama pull qwen2.5:0.5b
+  ollama:
+    profiles: ["llm"]
+    image: ollama/ollama:latest
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  archive:
+  ollama:

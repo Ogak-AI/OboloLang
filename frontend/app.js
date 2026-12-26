@@ -93,12 +93,14 @@ async function loadMeta() {
     api("/stats"),
   ]);
 
-  const dialectOptions = meta.dialects.map((item) =>
+  const dialects = Array.isArray(meta.dialects) ? meta.dialects : [];
+  const topics = Array.isArray(meta.topics) ? meta.topics : [];
+  const dialectOptions = dialects.map((item) =>
     `<option value="${item.code}">${item.name}</option>`
   ).join("");
   $("#dialect-select").innerHTML = dialectOptions;
   $("#record-dialect").innerHTML = dialectOptions;
-  const topicOptions = meta.topics.map((topic) =>
+  const topicOptions = topics.map((topic) =>
     `<option value="${topic}">${topic[0].toUpperCase() + topic.slice(1)}</option>`
   ).join("");
   $("#topic-select").innerHTML = topicOptions;

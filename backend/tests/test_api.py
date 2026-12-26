@@ -221,6 +221,12 @@ def test_failed_local_model_falls_back_to_quoted_passages(tmp_path):
 def test_community_seed_and_adaptive_tutor(archive):
     client, _settings = archive
 
+    meta = client.get("/api/meta")
+    assert meta.status_code == 200
+    assert meta.json()["glottocode"] == "obol1243"
+    assert len(meta.json()["dialects"]) == 6
+    assert len(meta.json()["topics"]) == 12
+
     curriculum = client.get("/api/curriculum")
     assert curriculum.status_code == 200
     assert len(curriculum.json()["words"]) == 50

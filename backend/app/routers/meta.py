@@ -27,9 +27,6 @@ def health(request: Request) -> dict:
         "glottocode": "obol1243",
         "dialects": DIALECTS,
         "topics": TOPICS,
-        "glottocode": "obol1243",
-        "dialects": DIALECTS,
-        "topics": TOPICS,
     }
 
 
@@ -46,6 +43,9 @@ def meta(request: Request) -> dict:
         "max_upload_mb": settings.max_upload_bytes // (1024 * 1024),
         "llm": settings.llm_mode,
         "embeddings_enabled": settings.embeddings_enabled,
+        "glottocode": "obol1243",
+        "dialects": DIALECTS,
+        "topics": TOPICS,
     }
 
 
